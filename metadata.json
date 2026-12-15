@@ -1,0 +1,6 @@
+{
+  "name": "Lunelle",
+  "description": "100% offline menstrual cycle, ovulation, and personalized health insights tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

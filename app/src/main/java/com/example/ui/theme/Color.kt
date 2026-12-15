@@ -1,0 +1,52 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Shared semantic cycle phase accents
+val LutealAmber = Color(0xFFF4A261)
+val LutealTintLight = Color(0xFFFFE8D6)
+val LutealTintDark = Color(0xFF422D1C)
+
+// Light palette
+val LightBackground = Color(0xFFFFF8F9)
+val LightSurface = Color(0xFFFFFFFF)
+val LightSurfaceVariant = Color(0xFFFDEFF3)
+val LightPrimary = Color(0xFFD94F7C)
+val LightOnPrimary = Color(0xFF181818)
+val LightPrimaryContainer = Color(0xFFFFD9E3)
+val LightOnPrimaryContainer = Color(0xFF4A0E24)
+val LightSecondary = Color(0xFF8E6BBF)
+val LightOnSecondary = Color(0xFF111111)
+val LightSecondaryContainer = Color(0xFFEBDDFB)
+val LightOnSecondaryContainer = Color(0xFF2D184D)
+val LightTertiary = Color(0xFF2FA39A)
+val LightOnTertiary = Color(0xFF2C2C2C)
+val LightTertiaryContainer = Color(0xFFD4F1EE)
+val LightOnTertiaryContainer = Color(0xFF0A3834)
+val LightOnSurface = Color(0xFF2A1F25)
+val LightOnSurfaceVariant = Color(0xFF6E5C66)
+val LightOutline = Color(0xFFE8D5DC)
+val LightError = Color(0xFFBA1A1A)
+val LightOnError = Color(0xFFFFFFFF)
+
+// Dark plum-night palette
+val DarkBackground = Color(0xFF15101A)
+val DarkSurface = Color(0xFF1F1824)
+val DarkSurfaceVariant = Color(0xFF2A2030)
+val DarkPrimary = Color(0xFFFF8FB1)
+val DarkOnPrimary = Color(0xFF3D0A1E)
+val DarkPrimaryContainer = Color(0xFF6B1F40)
+val DarkOnPrimaryContainer = Color(0xFFFFD9E3)
+val DarkSecondary = Color(0xFFD0B3F5)
+val DarkOnSecondary = Color(0xFF2A1548)
+val DarkSecondaryContainer = Color(0xFF452D6B)
+val DarkOnSecondaryContainer = Color(0xFFEBDDFB)
+val DarkTertiary = Color(0xFF5FD4C8)
+val DarkOnTertiary = Color(0xFF05332F)
+val DarkTertiaryContainer = Color(0xFF184D48)
+val DarkOnTertiaryContainer = Color(0xFFD4F1EE)
+val DarkOnSurface = Color(0xFFF5E9EF)
+val DarkOnSurfaceVariant = Color(0xFFBBA6B1)
+val DarkOutline = Color(0xFF3E3144)
+val DarkError = Color(0xFFFFB4AB)
+val DarkOnError = Color(0xFF690005)
