@@ -37,20 +37,35 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :app:testDebugUnitTest
 
-      - name: Build Debug APK and AAB
-        run: ./gradlew :app:assembleDebug :app:bundleDebug
+      - name: Build Debug APK (for direct phone installation)
+        run: ./gradlew :app:assembleDebug
 
-      - name: Prepare release assets
+      - name: Build Release-Signed AAB (for Google Play) or Debug AAB fallback
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           REPO_NAME="${GITHUB_REPOSITORY##*/}"
           mkdir -p release-assets
           cp app/build/outputs/apk/debug/app-debug.apk "release-assets/${REPO_NAME}-debug-build-${GITHUB_RUN_NUMBER}.apk"
-          cp app/build/outputs/bundle/debug/app-debug.aab "release-assets/${REPO_NAME}-debug-build-${GITHUB_RUN_NUMBER}.aab"
+
+          if [ -n "$UPLOAD_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "${{ github.workspace }}/my-upload-key.jks"
+            export KEYSTORE_PATH="${{ github.workspace }}/my-upload-key.jks"
+            ./gradlew :app:bundleRelease
+            cp app/build/outputs/bundle/release/app-release.aab "release-assets/${REPO_NAME}-release-signed-${GITHUB_RUN_NUMBER}.aab"
+            rm -f "${{ github.workspace }}/my-upload-key.jks"
+          else
+            echo "::notice::UPLOAD_KEYSTORE_BASE64, STORE_PASSWORD, or KEY_PASSWORD secret not set; building debug AAB fallback. Add those 3 secrets for a Play Store release-signed .aab."
+            ./gradlew :app:bundleDebug
+            cp app/build/outputs/bundle/debug/app-debug.aab "release-assets/${REPO_NAME}-debug-build-${GITHUB_RUN_NUMBER}.aab"
+          fi
 
       - name: Upload Actions backup artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.event.repository.name }}-debug-build-${{ github.run_number }}-${{ github.run_attempt }}
+          name: ${{ github.event.repository.name }}-build-${{ github.run_number }}-${{ github.run_attempt }}
           path: release-assets/*
           retention-days: 30
 
@@ -60,8 +75,6 @@ jobs:
         run: |
           REPO_NAME="${GITHUB_REPOSITORY##*/}"
           TAG="build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$TAG" \
-            "release-assets/${REPO_NAME}-debug-build-${GITHUB_RUN_NUMBER}.apk" \
-            "release-assets/${REPO_NAME}-debug-build-${GITHUB_RUN_NUMBER}.aab" \
+          gh release create "$TAG" release-assets/* \
             --title "${REPO_NAME} Build ${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}" \
-            --notes "Automated debug APK and AAB build for run ${GITHUB_RUN_NUMBER} (attempt ${GITHUB_RUN_ATTEMPT})."
+            --notes "Includes debug APK for direct phone testing and signed AAB (release-signed when upload keystore secrets are configured)."
